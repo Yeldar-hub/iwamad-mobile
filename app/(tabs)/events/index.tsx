@@ -64,7 +64,20 @@ export default function EventsScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Upcoming Events</Text>
+      <View style={styles.headerRow}>
+        <Text style={styles.heading}>Upcoming Events</Text>
+
+        <Pressable
+          onPress={() => router.push("/account")}
+          accessibilityRole="button"
+          style={({ pressed }) => [
+            styles.accountButton,
+            pressed && styles.buttonPressed,
+          ]}
+        >
+          <Text style={styles.accountButtonText}>Account</Text>
+        </Pressable>
+      </View>
 
       <Text style={styles.hint}>
         Swipe or long-press an event to save it. Saved: {savedIds.length}
@@ -110,6 +123,12 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: "#F8FAFC",
   },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 8,
+  },
   center: {
     flex: 1,
     alignItems: "center",
@@ -121,7 +140,22 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: "bold",
     color: "#0F172A",
-    marginBottom: 8,
+  },
+  accountButton: {
+    backgroundColor: "#2563EB",
+    minHeight: 44,
+    paddingHorizontal: 16,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  accountButtonText: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "700",
+  },
+  buttonPressed: {
+    opacity: 0.85,
   },
   hint: {
     fontSize: 14,
@@ -181,3 +215,4 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
 });
+
