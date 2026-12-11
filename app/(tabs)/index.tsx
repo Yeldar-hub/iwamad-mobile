@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import { Link } from 'expo-router';
 
-const broken: number = 'text';
 export default function HomeScreen() {
   const [likes, setLikes] = useState(0);
 
