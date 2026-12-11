@@ -8,15 +8,17 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { router } from "expo-router";
 
 import EventRow from "../../../src/components/EventRow";
 import { useEvents } from "../../../src/hooks/useEvents";
 import { useSavedIds } from "../../../src/hooks/useSavedIds";
 
-export default function EventsScreen() {
-  const router = useRouter();
+function openEvent(id: number) {
+  router.push(`/events/${id}`);
+}
 
+export default function EventsScreen() {
   const [search, setSearch] = useState("");
   const { savedIds, toggleSaved } = useSavedIds();
 
@@ -101,8 +103,8 @@ export default function EventsScreen() {
           <EventRow
             event={item}
             saved={savedIds.includes(item.id)}
-            onPress={() => router.push(`/events/${item.id}`)}
-            onToggleSaved={() => toggleSaved(item.id)}
+            onOpen={openEvent}
+            onToggleSaved={toggleSaved}
           />
         )}
         ListEmptyComponent={
@@ -215,4 +217,3 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
 });
-
